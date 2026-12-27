@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SRM College Notice Board</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:680px;margin:auto;padding:16px;background:#f7f8fb;color:#14213d}
+h1{border-bottom:4px solid #1c4f8c;padding-bottom:8px}
+article,details{background:#fff;border-left:5px solid #1c4f8c;padding:12px;margin:10px 0}
+form{display:grid;gap:8px;margin-top:8px}
+input,textarea,button{font:inherit;padding:8px}
+button{background:#1c4f8c;color:#fff;border:0}
+small{color:#556}
+
+html{min-height:100%;background:radial-gradient(circle at 20% 15%,#c084fc,transparent 45%),radial-gradient(circle at 85% 80%,#7c3aed,transparent 45%),linear-gradient(135deg,#2e1065,#6b21a8) fixed}
+body{background:none}
+h1{color:#fff;border-color:#e9d5ff;text-shadow:0 1px 0 #a855f7,0 2px 0 #9333ea,0 3px 0 #7e22ce,0 6px 10px rgba(0,0,0,.45)}
+article,details{border-radius:12px;border-left-color:#7e22ce;box-shadow:0 6px 0 #581c87,0 14px 24px rgba(0,0,0,.35);margin:18px 0}
+button{background:#7e22ce;border-radius:8px;box-shadow:0 4px 0 #3b0764}
+body>p,body>p small{color:#f3e8ff}
+</style></head><body>
+<h1>SRM College Notice Board</h1>
+<details><summary>Admin: post a notice</summary>
+<form method="post" action="/notices" enctype="multipart/form-data">
+  <input name="title" placeholder="Title" maxlength="200" required>
+  <textarea name="body" placeholder="Details"></textarea>
+  <input type="file" name="pdf" accept=".pdf">
+  <input type="password" name="password" placeholder="Admin password" required>
+  <button>Publish</button>
+</form></details>
+{% for n in notices %}
+<article><h3>{{ n[1] }}</h3><p>{{ n[2] }}</p>
+{% if n[3] %}<p><a href="/file/{{ n[3] }}">Open PDF</a></p>{% endif %}
+<small>{{ n[4] }}</small></article>
+{% else %}<p>No notices yet.</p>{% endfor %}
+<p><small>Served by {{ server }}</small></p>
+</body></html>
